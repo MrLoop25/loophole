@@ -25,7 +25,7 @@ if (instructions.length === 0) {
 }
 
 const memory = [];
-const pointer [0, 0];
+const pointer = [0, 0];
 let pc = 0;
 
 function getOperandValue(operand) {
