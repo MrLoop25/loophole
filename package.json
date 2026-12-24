@@ -1,0 +1,13 @@
+{
+  "name": "loophole-lang",
+  "version": "1.0.0",
+  "description": "A minimalist, dual-pointer esoteric programming language",
+  "type": "module",
+  "main": "loophole.js",
+  "bin": {
+    "loophole": "./loophole.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
