@@ -12,7 +12,7 @@ export function readByte() {
         process.stdin.once("data", (chunk) => {
             process.stdin.pause();
             for (const byte of chunk) {
-                if (byte === 13) continue; // Abaikan '\r' agar Enter = 10
+                if (byte === 13) continue;
                 inputQueue.push(byte);
             }
             resolve(inputQueue.length > 0 ? inputQueue.shift() : 0);
