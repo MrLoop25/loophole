@@ -1,11 +1,11 @@
-const VALID_CHARS_REGEX = /[^'"_^=!*><#?|:~;+-]/g;
-const VALID_OPERANDS = new Set(["'_", "'^", '"_', '"^']);
-const VALID_OPERATORS = new Set(["=", "!"]);
-const VALID_TARGETS = new Set(["'", '"', "*"]);
+const validChars = /[^'"_^=!*><#?|:~;+-]/g;
+const validOperands = new Set(["'_", "'^", '"_', '"^']);
+const validOperators = new Set(["=", "!"]);
+const validTargets = new Set(["'", '"', "*"]);
 
 export function parseCode(rawSource) {
     const lines = rawSource
-        .replace(VALID_CHARS_REGEX, "")
+        .replace(validChars, "")
         .split(";")
         .filter(Boolean);
 
@@ -25,11 +25,11 @@ export function parseCode(rawSource) {
         const operator = condition[2];
         const opB = condition.slice(3, 5);
 
-        if (condition.length !== 5 || !VALID_OPERANDS.has(opA) || !VALID_OPERATORS.has(operator) || !VALID_OPERANDS.has(opB)) {
+        if (condition.length !== 5 || !validOperands.has(opA) || !validOperators.has(operator) || !validOperands.has(opB)) {
             throw new SyntaxError(`Invalid condition at line ${index + 1}: "${condition}"`);
         }
 
-        if (!VALID_TARGETS.has(target)) {
+        if (!validTargets.has(target)) {
             throw new SyntaxError(`Invalid target pointer at line ${index + 1}: "${target}"`);
         }
 

@@ -123,18 +123,18 @@ Reads characters from user input one by one and echoes them back to the terminal
 ### 2. Print `"HI"` and Exit
 Sets cell `0` to ASCII `72` (`H`) using pointer `"` as a counter, prints it, increments to `73` (`I`), prints it, and halts:
 ```text
-"^ = '_ : "~ > > > > > > > >;
-"_ ! "^ : "~ + + + + + + + + +;
-'_ ! "_ : '~ + + + + + + + +;
-'_ = "_ : '~ # + # |;
+"^ = '_ : "~ >>>>> >>>;
+"_ ! "^ : "~ +;
+'_ ! "^ : '~ +++++ ++++;
+"_ = "^ : '~ # + # |;
 ```
 *(Note: Because line 1 checks `"^ = '_`, once `'_` becomes non-zero on the first pass, line 1 will never trigger again on subsequent loop cycles!)*
 
 ### 3. Truth-Machine
 Reads a single digit (`'0'` = ASCII 48, `'1'` = ASCII 49). If `'0'`, prints `0` and halts. If `'1'`, prints `1` forever:
 ```text
-'_ = '_ : '~ ?;
-"^ = '_ : "~ > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > > >;
+'_ = "^ : '~ ?;
+"^ = '^ : "~ >>>>> >>>>> >>>>> >>>>> >>>>> >>>>> >>>>> >>>>> >>>>> >>>;
 '_ = "^ : '~ # |;
 '_ ! "^ : '~ #;
 ```
